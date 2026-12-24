@@ -1,0 +1,221 @@
+<article class="book">
+  <div class="journal-header">
+    <span class="eyebrow-note">{{ section.settings.eyebrow }}</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="journal-lead">{{ section.settings.intro }}</p>
+  </div>
+
+  <section class="journal-feature">
+    <div class="journal-feature-media">
+      {%- if section.settings.feature_image != blank -%}
+        {{ section.settings.feature_image | image_url: width: 1100 | image_tag: loading: 'lazy', alt: section.settings.feature_title }}
+      {%- else -%}
+        <img src="{{ 'slow-morning-basket.jpg' | asset_url }}" alt="{{ section.settings.feature_title | escape }}" loading="lazy" />
+      {%- endif -%}
+    </div>
+
+    <div class="journal-feature-body">
+      <span class="eyebrow-note">Kind customs</span>
+      <h2>{{ section.settings.feature_title }}</h2>
+      <p>{{ section.settings.feature_p1 }}</p>
+      <p>{{ section.settings.feature_p2 }}</p>
+      <div class="card-preview">
+        <span class="card-preview-label">A real kind of note</span>
+        <span class="card-to">Dear Ayesha,</span>
+        <span class="card-msg">Remembering that rainy Tuesday chai and how you always save the last biscuit for someone else. This little box is just for you — take an hour off this weekend.</span>
+        <span class="card-from">— With love</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prompts-grid" aria-label="Note writing prompts">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'prompt' -%}
+        <div class="prompt-card" {{ block.shopify_attributes }}>
+          <span class="eyebrow-note">{{ block.settings.occasion }}</span>
+          <h3>{{ block.settings.title }}</h3>
+          <p class="prompt-tip">{{ block.settings.tip }}</p>
+          <p class="prompt-example">“{{ block.settings.example }}”</p>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+
+  <section class="wrapping-story">
+    <div class="wrapping-copy">
+      <span class="eyebrow-note">The wrapping table</span>
+      <h2>{{ section.settings.wrap_heading }}</h2>
+      <p>{{ section.settings.wrap_body }}</p>
+      <a class="arrow" href="/pages/build-a-basket">
+        Build a basket {% render 'icons', name: 'upRight' %}
+      </a>
+    </div>
+    <div class="wrapping-gallery">
+      {%- if section.settings.wrap_image != blank -%}
+        {{ section.settings.wrap_image | image_url: width: 1100 | image_tag: loading: 'lazy', alt: section.settings.wrap_heading }}
+      {%- else -%}
+        <img src="{{ 'wrapping-table-atelier.jpg' | asset_url }}" alt="{{ section.settings.wrap_heading | escape }}" loading="lazy" />
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="calendar-section">
+    <div class="calendar-head">
+      <span class="eyebrow-note">What’s on our shelf</span>
+      <h2>Our year in seasons</h2>
+      <p class="muted">We keep our shelf calm by featuring one small seasonal edit at a time, moving gently with Pakistan’s calendar.</p>
+    </div>
+    <div class="season-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'season' -%}
+          <div class="season-row" {{ block.shopify_attributes }}>
+            <strong>{{ block.settings.when }}</strong>
+            <span class="muted">{{ block.settings.theme }}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <div class="closing-link">
+    <a class="row" href="/pages/build-a-basket">
+      <span>Make their day at our wrapping table</span>
+      {% render 'icons', name: 'upRight' %}
+    </a>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Journal & wrapping table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Journal"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From our wrapping table"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Lead copy",
+      "default": "Small notes on writing cards people actually keep, pairing paper and pens, and how we pack every ribbon by hand."
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "Featured article photo"
+    },
+    {
+      "type": "text",
+      "id": "feature_title",
+      "label": "Featured article title",
+      "default": "How to write a note they’ll keep"
+    },
+    {
+      "type": "textarea",
+      "id": "feature_p1",
+      "label": "Paragraph 1",
+      "default": "Most of us freeze in front of a blank card. You don’t need grand poetry — just one true detail only you would remember about them."
+    },
+    {
+      "type": "textarea",
+      "id": "feature_p2",
+      "label": "Paragraph 2",
+      "default": "Name a small shared memory, tell them why this item reminded you of them, and end with a simple wish for their week. Two honest lines beat a page of clichés."
+    },
+    {
+      "type": "text",
+      "id": "wrap_heading",
+      "label": "Wrapping story heading",
+      "default": "Why we treat the wrap as part of the gift"
+    },
+    {
+      "type": "textarea",
+      "id": "wrap_body",
+      "label": "Wrapping story copy",
+      "default": "Before anyone sees the mug or notebook inside, they feel the weight of the box, the soft rustle of tissue, and a ribbon tied by hand. We fold every corner cleanly so unwrapping feels unhurried."
+    },
+    {
+      "type": "image_picker",
+      "id": "wrap_image",
+      "label": "Wrapping table photo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prompt",
+      "name": "Note prompt card",
+      "settings": [
+        { "type": "text", "id": "occasion", "label": "Occasion", "default": "Birthday" },
+        { "type": "text", "id": "title", "label": "Prompt heading", "default": "For a close friend" },
+        { "type": "text", "id": "tip", "label": "Tip", "default": "Mention one small habit of theirs you adore." },
+        { "type": "textarea", "id": "example", "label": "Example line", "default": "Here is to another year of long walks and good tea. So glad you’re in my corner." }
+      ]
+    },
+    {
+      "type": "season",
+      "name": "Seasonal edit row",
+      "settings": [
+        { "type": "text", "id": "when", "label": "Months" },
+        { "type": "text", "id": "theme", "label": "Theme" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journal & wrapping table",
+      "blocks": [
+        {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Birthday",
+            "title": "For someone who never slows down",
+            "tip": "Give them permission to pause for twenty quiet minutes.",
+            "example": "Happy birthday — pour something warm, open a clean page, and don’t answer a single message tonight."
+          }
+        },
+        {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Wedding & new home",
+            "title": "For a couple setting up house",
+            "tip": "Wish them comfort in ordinary weekday evenings.",
+            "example": "Wishing your new home warm mugs, easy mornings, and rooms full of laughter."
+          }
+        },
+        {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Thank you",
+            "title": "For a quiet kindness",
+            "tip": "Say the exact moment they helped you.",
+            "example": "Thank you for showing up when the week felt heavy. A small something so you know it didn’t go unnoticed."
+          }
+        },
+        {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Just because",
+            "title": "For no occasion at all",
+            "tip": "The best gifts arrive on an ordinary Tuesday.",
+            "example": "Saw this and thought of you immediately. No occasion — just glad you’re here."
+          }
+        },
+        { "type": "season", "settings": { "when": "Late December – January", "theme": "New year, fresh pages, wedding season" } },
+        { "type": "season", "settings": { "when": "Early February", "theme": "Valentine’s & pre-Ramadan orders" } },
+        { "type": "season", "settings": { "when": "February – March", "theme": "Ramadan & Eid hampers" } },
+        { "type": "season", "settings": { "when": "April – May", "theme": "Thank-you gifts, Mother’s Day, Eid al-Adha" } },
+        { "type": "season", "settings": { "when": "August – September", "theme": "Back to study & desk refresh" } },
+        { "type": "season", "settings": { "when": "November – December", "theme": "Weddings & year-end office gifts" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

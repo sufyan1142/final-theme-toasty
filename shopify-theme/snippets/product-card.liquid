@@ -1,0 +1,43 @@
+{%- comment -%}
+  Toasty Keeps Product Card
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+<a class="card" href="{{ product.url }}">
+  <div class="swapper">
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          class: 'card-primary',
+          loading: 'lazy',
+          widths: '400, 650, 900',
+          sizes: '(max-width: 780px) 50vw, 25vw',
+          alt: product.featured_media.alt | default: product.title
+      }}
+      {%- if product.media.size > 1 -%}
+        {{
+          product.media[1]
+          | image_url: width: 900
+          | image_tag:
+            class: 'card-secondary',
+            loading: 'lazy',
+            widths: '400, 650, 900',
+            sizes: '(max-width: 780px) 50vw, 25vw',
+            alt: product.media[1].alt | default: product.title
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'card-primary' }}
+    {%- endif -%}
+  </div>
+
+  <div class="card-caption">
+    <span class="card-title">{{ product.title }}</span>
+    <span class="tabular card-price">{{ product.price | money_without_trailing_zeros }}</span>
+    {%- assign sub = product.metafields.custom.tagline | default: product.type -%}
+    {%- if sub != blank -%}
+      <span class="muted">{{ sub }}</span>
+    {%- endif -%}
+  </div>
+</a>

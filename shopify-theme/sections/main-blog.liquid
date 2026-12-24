@@ -1,0 +1,33 @@
+{% paginate blog.articles by 9 %}
+<section class="book">
+  <div class="journal-header">
+    <span class="eyebrow-note">Journal</span>
+    <h1>{{ blog.title }}</h1>
+  </div>
+
+  <div class="grid trio">
+    {%- for article in blog.articles -%}
+      <a class="card" href="{{ article.url }}">
+        <div class="swapper">
+          {%- if article.image -%}
+            {{ article.image | image_url: width: 900 | image_tag: class: 'card-primary', loading: 'lazy', alt: article.title }}
+          {%- else -%}
+            <div class="portrait-placeholder"></div>
+          {%- endif -%}
+        </div>
+        <div class="card-caption">
+          <span class="card-title">{{ article.title }}</span>
+          <span class="muted">{{ article.published_at | date: '%b %d, %Y' }}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Main blog",
+  "settings": []
+}
+{% endschema %}

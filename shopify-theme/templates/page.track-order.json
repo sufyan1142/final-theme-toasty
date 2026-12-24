@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "lookup": {
+      "type": "order-lookup",
+      "settings": {
+        "heading": "Where’s my parcel?",
+        "body": "Every order receives a tracking link by email and WhatsApp as soon as it leaves our wrapping table. Pop your order number below if you’d like us to check on it personally."
+      }
+    }
+  },
+  "order": ["lookup"]
+}

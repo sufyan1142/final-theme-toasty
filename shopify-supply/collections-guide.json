@@ -1,0 +1,56 @@
+{
+  "collections": [
+    {
+      "title": "Ready-made sets",
+      "handle": "ready-made-sets",
+      "description": "Short on time but full of love? We’ve done the thinking, so you can just pick the one that feels like them.",
+      "type": "automated",
+      "rule": "Product tag is equal to Ready-made sets"
+    },
+    {
+      "title": "Fresh Pages",
+      "handle": "fresh-pages",
+      "description": "A new year, a clean page. Treat yourself, or someone you love, to fresh paper, a warm mug and a gentle start.",
+      "type": "automated",
+      "rule": "Product tag is equal to Fresh Pages"
+    },
+    {
+      "title": "Stationery",
+      "handle": "stationery",
+      "description": "For your to-do lists, your half-formed ideas and the letter you’ve been meaning to write.",
+      "type": "automated",
+      "rule": "Product tag is equal to Stationery"
+    },
+    {
+      "title": "Add-ons",
+      "handle": "add-ons",
+      "description": "The chocolate they always reach for, a candle for their evenings, a pen for their plans. Small extras that say you noticed.",
+      "type": "automated",
+      "rule": "Product tag is equal to Add-ons"
+    },
+    {
+      "title": "Builder items",
+      "handle": "builder-items",
+      "description": "Individual treats, stationery, fragrances, candles, and dry fruits used in the Custom Basket Builder.",
+      "type": "automated",
+      "rule": "Product tag is equal to builder-item"
+    },
+    {
+      "title": "Baskets & boxes",
+      "handle": "baskets-and-boxes",
+      "description": "Optional reusable baskets, crates, and keepsake boxes for custom gifts.",
+      "type": "automated",
+      "rule": "Product tag is equal to basket-option"
+    }
+  ],
+  "theme_section_image_assignments": {
+    "Header mascot mark": "assets/brand/toasty-keeps-mark.png (already bundled in theme)",
+    "Footer horizontal lockup": "assets/brand/toasty-keeps-lockup.png (already bundled in theme)",
+    "Home Hero — Left card (Ready-made sets)": "assets/products/wedding-keepsake-box.jpg",
+    "Home Hero — Right card (Build a basket)": "assets/products/woven-willow-basket.jpg",
+    "Home How It Works — Wrapping table": "assets/products/wrapping-table-atelier.jpg",
+    "About Page — Studio story photo": "assets/products/wrapping-table-atelier.jpg",
+    "Journal Page — Featured note guide photo": "assets/products/slow-morning-basket.jpg",
+    "Journal Page — Wrapping table photo": "assets/products/wrapping-table-atelier.jpg"
+  }
+}

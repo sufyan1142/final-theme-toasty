@@ -1,0 +1,247 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<div class="product">
+  <section class="gallery" data-gallery aria-label="{{ product.title }} photos">
+    <div class="stage">
+      {%- if product.media.size > 0 -%}
+        {%- for media in product.media -%}
+          {%- assign img_loading = 'lazy' -%}
+          {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- endif -%}
+          <div class="slide" {% unless forloop.first %}hidden{% endunless %}>
+            {{
+              media
+              | image_url: width: 1200
+              | image_tag:
+                loading: img_loading,
+                alt: media.alt | default: product.title
+            }}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="slide">
+          {{ 'product-1' | placeholder_svg_tag }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if product.media.size > 1 -%}
+      <div class="gallery-nav">
+        <button type="button" data-gallery-prev aria-label="Previous photo">{% render 'icons', name: 'left' %}</button>
+        <span data-gallery-counter>1 / {{ product.media.size }}</span>
+        <button type="button" data-gallery-next aria-label="Next photo">{% render 'icons', name: 'right' %}</button>
+      </div>
+    {%- endif -%}
+  </section>
+
+  <section>
+    {%- if collection -%}
+      <a class="arrow breadcrumb" href="{{ collection.url }}">
+        {% render 'icons', name: 'left' %}
+        {{ collection.title }}
+      </a>
+    {%- else -%}
+      <a class="arrow breadcrumb" href="{{ routes.all_products_collection_url }}">
+        {% render 'icons', name: 'left' %}
+        Everything on our table
+      </a>
+    {%- endif -%}
+
+    <h1>{{ product.title }}</h1>
+
+    <div class="row product-meta-top">
+      <span class="muted">
+        {{ product.metafields.custom.tagline | default: product.type | default: 'Packed by hand' }}
+      </span>
+      <span class="tabular product-price" data-product-price>
+        {{ current_variant.price | money_without_trailing_zeros }}
+      </span>
+    </div>
+
+    {%- if product.metafields.custom.opening_line != blank -%}
+      <p class="product-opening">{{ product.metafields.custom.opening_line }}</p>
+    {%- elsif product.description != blank -%}
+      <div class="product-opening">{{ product.description }}</div>
+    {%- endif -%}
+
+    {% form 'product', product, data-product-form: '' %}
+      <input type="hidden" name="id" value="{{ current_variant.id }}" />
+
+      {%- unless product.has_only_default_variant -%}
+        <div class="option-label">{{ product.options.first | default: 'Option' }}</div>
+        <div class="sizes" role="group" aria-label="Choose option">
+          {%- for variant in product.variants -%}
+            <button
+              type="button"
+              data-variant-btn
+              data-variant-id="{{ variant.id }}"
+              data-variant-price="{{ variant.price | money_without_trailing_zeros }}"
+              aria-pressed="{% if variant.id == current_variant.id %}true{% else %}false{% endif %}"
+              {% unless variant.available %}disabled{% endunless %}
+            >
+              {{ variant.title }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+
+      {%- if section.settings.show_basket_options -%}
+        <input type="hidden" name="properties[Basket Type]" value="Woven Rattan Basket" />
+        <div class="row option-head">
+          <span>Type of basket or box (Optional)</span>
+          <a class="underline" href="/pages/about#faq">Dress your gift</a>
+        </div>
+        <div class="basket-choice-list" role="group" aria-label="Optional basket type">
+          {%- assign basket_choices = 'Woven Rattan Basket|Natural hand-woven cane|Included||Cream Linen Keepsake Box|Reusable rigid cloth-bound box|Included||Natural Kraft Tray|Recycled fluted kraft & tissue|Included||No Basket — Ribbon & Tissue Only|Eco-friendly hand wrap only|No basket' | split: '||' -%}
+          {%- for row in basket_choices -%}
+            {%- assign cols = row | split: '|' -%}
+            <button
+              type="button"
+              class="basket-choice{% if forloop.first %} active{% endif %}"
+              data-pdp-basket="{{ cols[0] }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <div>
+                <strong>{{ cols[0] }}</strong>
+                <span class="muted">{{ cols[1] }}</span>
+              </div>
+              <span class="tabular">{{ cols[2] }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_ribbon_options -%}
+        <input type="hidden" name="properties[Ribbon]" value="Crimson satin & tulle" />
+        <div class="option-label">Ribbon finish</div>
+        <div class="sizes" role="group" aria-label="Choose ribbon">
+          {%- assign ribbons = 'Crimson satin & tulle,Warm gold organza,Olive linen twine,Ivory cotton ribbon' | split: ',' -%}
+          {%- for rib in ribbons -%}
+            <button
+              type="button"
+              data-pdp-ribbon="{{ rib }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              {{ rib }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="gift-note-box">
+        <label class="note-toggle">
+          <input type="checkbox" data-note-toggle checked />
+          <span>{{ 'products.handwritten_note' | t }} (included free)</span>
+        </label>
+
+        <div class="gift-note-fields" data-note-fields>
+          <div class="gift-note-pair">
+            <label class="field">
+              <span>{{ 'products.to_label' | t }}</span>
+              <input type="text" name="properties[Who it's for]" data-card-input="to" placeholder="e.g. Ayesha" />
+            </label>
+            <label class="field">
+              <span>{{ 'products.from_label' | t }}</span>
+              <input type="text" name="properties[From]" data-card-input="from" placeholder="e.g. Suf" />
+            </label>
+          </div>
+          <label class="field">
+            <span>{{ 'products.note_label' | t }}</span>
+            <textarea name="properties[Handwritten Note]" data-card-input="msg" maxlength="220" placeholder="Thinking of you today — enjoy a quiet cup of chai."></textarea>
+          </label>
+          <div class="card-preview compact" aria-live="polite">
+            <span class="card-preview-label">Handwritten cotton card preview</span>
+            <span class="card-to" data-card-preview="to">Dear someone special,</span>
+            <span class="card-msg" data-card-preview="msg">Wrapped in warmth, folded for keeping.</span>
+            <span class="card-from" data-card-preview="from">— Your name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-row">
+        <label class="field">
+          <span>{{ 'products.delivery_date' | t }}</span>
+          <input type="date" name="properties[Special Day]" />
+        </label>
+        <div class="delivery-hint">
+          <span>Dispatched from our table</span>
+          <strong>2–3 working days</strong>
+        </div>
+      </div>
+
+      <div class="pdp-actions">
+        <button type="submit" class="solid" {% unless current_variant.available %}disabled{% endunless %}>
+          {%- if current_variant.available -%}
+            {{ 'products.add_to_bag' | t }}
+          {%- else -%}
+            {{ 'products.sold_out' | t }}
+          {%- endif -%}
+        </button>
+
+        {%- if section.settings.show_customize_link -%}
+          <a class="outline-btn" href="/pages/build-a-basket">
+            {{ 'products.customize_set' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    {% endform %}
+
+    <details open>
+      <summary>
+        <span>What’s inside</span>
+        {% render 'icons', name: 'plus' %}
+      </summary>
+      <div class="rte">
+        {%- if product.metafields.custom.inside != blank -%}
+          {{ product.metafields.custom.inside }}
+        {%- else -%}
+          <p>{{ product.description | strip_html | default: 'Packed gently with protective tissue, satin ribbon, and a folded 320 gsm cotton card.' }}</p>
+        {%- endif -%}
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span>Wrapping &amp; handwritten card</span>
+        {% render 'icons', name: 'plus' %}
+      </summary>
+      <p>
+        {{ product.metafields.custom.wrapping | default: 'Every order is packed by hand with tissue, a satin or cotton ribbon, and your message handwritten neatly onto thick folded cotton paper. No prices are shown inside if you tick the surprise box in your bag.' }}
+      </p>
+    </details>
+
+    <details>
+      <summary>
+        <span>Delivery &amp; payment</span>
+        {% render 'icons', name: 'plus' %}
+      </summary>
+      <p>
+        {{ product.metafields.custom.delivery | default: settings.delivery_standard_note }}
+      </p>
+    </details>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_basket_options",
+      "label": "Show optional basket/box picker",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ribbon_options",
+      "label": "Show ribbon finish picker",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_customize_link",
+      "label": "Show 'Customize items in this set' link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

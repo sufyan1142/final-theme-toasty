@@ -1,0 +1,74 @@
+<section class="newsletter-band">
+  <div class="newsletter-copy">
+    <span class="eyebrow-note">{{ section.settings.eyebrow }}</span>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.body }}</p>
+  </div>
+
+  {% form 'customer', class: 'newsletter-form' %}
+    <input type="hidden" name="contact[tags]" value="newsletter" />
+    {%- if form.posted_successfully? -%}
+      <p class="newsletter-done">{{ section.settings.success_message }}</p>
+    {%- else -%}
+      <label class="sr-only" for="NewsletterEmail-{{ section.id }}">Email address</label>
+      <input
+        id="NewsletterEmail-{{ section.id }}"
+        type="email"
+        name="contact[email]"
+        required
+        placeholder="{{ section.settings.placeholder }}"
+        autocomplete="email"
+      />
+      <button type="submit" class="solid">{{ section.settings.button_label }}</button>
+    {%- endif -%}
+  {% endform %}
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Letters from Toasty Keeps"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Come sit at our wrapping table."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "Quiet notes when a new seasonal edit arrives, gentle reminders before Eid and weddings, and fresh stationery off the shelf. Never noisy."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "you@example.com"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Thank-you message",
+      "default": "You’re on the list — we’ll write gently when the next season opens."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

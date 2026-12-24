@@ -1,0 +1,144 @@
+<section class="cover">
+  <div class="hero-copy">
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="cover-intro">{{ section.settings.body }}</p>
+    <div class="hero-actions">
+      {%- if section.settings.primary_label != blank -%}
+        <a class="solid hero-btn" href="{{ section.settings.primary_link | default: '/pages/build-a-basket' }}">
+          {{ section.settings.primary_label }}
+          {% render 'icons', name: 'right' %}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}
+        <a class="outline-btn hero-btn" href="{{ section.settings.secondary_link | default: '/collections/all' }}">
+          {{ section.settings.secondary_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="pair">
+    {%- for block in section.blocks -%}
+      {%- assign fallback_img = 'wedding-keepsake-box.jpg' -%}
+      {%- if forloop.index == 2 -%}{%- assign fallback_img = 'woven-willow-basket.jpg' -%}{%- endif -%}
+      <a class="portrait" href="{{ block.settings.link | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'eager',
+              widths: '600, 900, 1200',
+              sizes: '(max-width: 780px) 100vw, 50vw',
+              alt: block.settings.title
+          }}
+        {%- else -%}
+          <img src="{{ fallback_img | asset_url }}" alt="{{ block.settings.title | escape }}" loading="eager" />
+        {%- endif -%}
+        <span class="portrait-caption">
+          <span class="category">
+            {{ block.settings.title }}
+            {% render 'icons', name: 'upRight' %}
+          </span>
+          {%- if block.settings.subtitle != blank -%}
+            <span class="category-sub">{{ block.settings.subtitle }}</span>
+          {%- endif -%}
+        </span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Wrapped in warmth, folded for keeping."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Intro copy",
+      "default": "You know that feeling when someone remembers you? Let’s help you give it. Pick a basket, add your words, and we’ll wrap it by hand and send it anywhere in Pakistan."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Make their day"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "Show me ready-made sets"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "portrait",
+      "name": "Feature card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ready-made sets"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Packed by hand with a ribbon and card."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        {
+          "type": "portrait",
+          "settings": {
+            "title": "Ready-made sets",
+            "subtitle": "Thoughtful hampers packed by hand, ready to send."
+          }
+        },
+        {
+          "type": "portrait",
+          "settings": {
+            "title": "Build a basket",
+            "subtitle": "Pick the pieces that made you think of them."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

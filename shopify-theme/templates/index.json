@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "portrait_sets": {
+          "type": "portrait",
+          "settings": {
+            "title": "Ready-made sets",
+            "subtitle": "Thoughtful hampers packed by hand, ready to send.",
+            "link": "/collections/all"
+          }
+        },
+        "portrait_builder": {
+          "type": "portrait",
+          "settings": {
+            "title": "Build a basket",
+            "subtitle": "Pick the pieces that made you think of them.",
+            "link": "/pages/build-a-basket"
+          }
+        }
+      },
+      "block_order": ["portrait_sets", "portrait_builder"],
+      "settings": {
+        "heading": "Wrapped in warmth, folded for keeping.",
+        "body": "You know that feeling when someone remembers you? Let’s help you give it. Pick a basket, add your words, and we’ll wrap it by hand and send it anywhere in Pakistan.",
+        "primary_label": "Make their day",
+        "primary_link": "/pages/build-a-basket",
+        "secondary_label": "Show me ready-made sets",
+        "secondary_link": "/collections/all"
+      }
+    },
+    "moments": {
+      "type": "shop-by-moment",
+      "blocks": {
+        "m1": { "type": "moment", "settings": { "title": "Birthday", "link": "/collections/all/birthday" } },
+        "m2": { "type": "moment", "settings": { "title": "Wedding", "link": "/collections/all/wedding" } },
+        "m3": { "type": "moment", "settings": { "title": "New baby", "link": "/collections/all/new-baby" } },
+        "m4": { "type": "moment", "settings": { "title": "Thank you", "link": "/collections/all/thank-you" } },
+        "m5": { "type": "moment", "settings": { "title": "Just because", "link": "/collections/all/just-because" } }
+      },
+      "block_order": ["m1", "m2", "m3", "m4", "m5"],
+      "settings": {
+        "label": "Shop by moment"
+      }
+    },
+    "seasonal": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "This season",
+        "heading": "Fresh Pages",
+        "subtitle": "A new year, a clean page. Treat yourself, or someone you love, to fresh paper, a warm mug and a gentle start.",
+        "columns": "3",
+        "products_to_show": 3,
+        "link_label": "See stationery & sets",
+        "link_url": "/collections/all"
+      }
+    },
+    "ready_made": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Ready-made sets",
+        "heading": "Thoughtfully put together, ready to wrap",
+        "subtitle": "Every set arrives with tissue, satin ribbon and your handwritten cotton card.",
+        "columns": "4",
+        "products_to_show": 8,
+        "link_label": "Show all sets",
+        "link_url": "/collections/all"
+      }
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Pick what reminds you of them",
+            "description": "Choose a ready-made set, or build your own basket piece by piece."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what you’d like to say",
+            "description": "Leave a short message and we’ll copy it neatly by hand onto thick folded cotton paper."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "We wrap it gently and send it on its way",
+            "description": "Packed with care and delivered across Pakistan in 2–3 working days."
+          }
+        }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three calm steps from our table to their door",
+        "subcopy": "We tie every ribbon by hand, so it feels like it came from you.",
+        "media_eyebrow": "The wrapping table",
+        "media_heading": "Every fold and ribbon is part of the gift",
+        "media_body": "We treat the box, tissue, ribbon and folded cotton card with the same care as what sits inside — packed gently so nothing shifts on its way across Pakistan.",
+        "media_cta": "Visit the journal",
+        "media_link": "/pages/journal"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Letters from Toasty Keeps",
+        "heading": "Come sit at our wrapping table.",
+        "body": "Quiet notes when a new seasonal edit arrives, gentle reminders before Eid and weddings, and fresh stationery off the shelf.",
+        "placeholder": "you@example.com",
+        "button_label": "Join",
+        "success_message": "You’re on the list — we’ll write gently when the next season opens."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "moments",
+    "seasonal",
+    "ready_made",
+    "how_it_works",
+    "newsletter"
+  ]
+}

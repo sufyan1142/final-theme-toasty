@@ -1,0 +1,498 @@
+{%- assign items_collection = collections[section.settings.builder_collection] -%}
+
+<section class="builder-page" data-basket-builder>
+  <div class="builder-head">
+    <span class="eyebrow-note">{{ section.settings.eyebrow }}</span>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.intro }}</p>
+  </div>
+
+  <div class="stepper-anchor"></div>
+
+  <nav class="builder-progress" aria-label="Custom basket steps">
+    <ol class="progress-track">
+      <li class="progress-step current">
+        <button type="button" data-step-btn="1" aria-current="step">
+          <span class="progress-badge">1</span>
+          <span class="progress-copy">
+            <strong>Start &amp; basket</strong>
+            <span class="progress-summary" data-step-summary="1">Woven Rattan Basket</span>
+          </span>
+        </button>
+      </li>
+      <li class="progress-step">
+        <button type="button" data-step-btn="2">
+          <span class="progress-badge">2</span>
+          <span class="progress-copy">
+            <strong>Pick your items</strong>
+            <span class="progress-summary" data-step-summary="2">None yet</span>
+          </span>
+        </button>
+      </li>
+      <li class="progress-step">
+        <button type="button" data-step-btn="3">
+          <span class="progress-badge">3</span>
+          <span class="progress-copy">
+            <strong>Wrap &amp; note</strong>
+            <span class="progress-summary" data-step-summary="3">Crimson</span>
+          </span>
+        </button>
+      </li>
+      <li class="progress-step">
+        <button type="button" data-step-btn="4">
+          <span class="progress-badge">4</span>
+          <span class="progress-copy">
+            <strong>Review</strong>
+            <span class="progress-summary" data-step-summary="4">PKR 0</span>
+          </span>
+        </button>
+      </li>
+    </ol>
+  </nav>
+
+  <div class="builder-layout">
+    <div>
+      <!-- STEP 1: Optional Basket / Box -->
+      <div class="step-panel" data-step-panel="1">
+        <div class="builder-block">
+          <div class="builder-step-head">
+            <div>
+              <h2>Where shall we tuck everything in?</h2>
+              <p class="muted">Optional — pick a reusable basket or box, or choose ribbon &amp; tissue wrapping only.</p>
+            </div>
+          </div>
+
+          <div class="vessel-grid" role="group" aria-label="Optional basket or box">
+            {%- if section.blocks.size > 0 -%}
+              {%- assign fallback_baskets = 'woven-willow-basket.jpg,wedding-keepsake-box.jpg,family-snack-crate.jpg,wrapping-table-atelier.jpg' | split: ',' -%}
+              {%- for block in section.blocks -%}
+                {%- assign bp = all_products[block.settings.basket_product] -%}
+                {%- assign bprice = block.settings.fallback_price | times: 100 -%}
+                {%- if bp != blank -%}{%- assign bprice = bp.price -%}{%- endif -%}
+                {%- assign fimg = fallback_baskets[forloop.index0] | default: 'woven-willow-basket.jpg' -%}
+                <button
+                  type="button"
+                  class="vessel-card{% if forloop.first %} active{% endif %}"
+                  data-basket-index="{{ forloop.index0 }}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="vessel-thumb">
+                    {%- if block.settings.image != blank -%}
+                      {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.title }}
+                    {%- else -%}
+                      <img src="{{ fimg | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" />
+                    {%- endif -%}
+                  </div>
+                  <div class="vessel-meta">
+                    <div class="row">
+                      <strong>{{ block.settings.title }}</strong>
+                      <span class="tabular">{%- if bprice == 0 -%}PKR 0{%- else -%}{{ bprice | money_without_trailing_zeros }}{%- endif -%}</span>
+                    </div>
+                    <span class="muted">{{ block.settings.description }}</span>
+                  </div>
+                </button>
+              {%- endfor -%}
+            {%- else -%}
+              <button type="button" class="vessel-card active" data-basket-index="0" aria-pressed="true">
+                <div class="vessel-meta">
+                  <div class="row"><strong>Woven Rattan Basket</strong><span class="tabular">PKR 750</span></div>
+                  <span class="muted">Natural cane basket lined with warm cloth</span>
+                </div>
+              </button>
+              <button type="button" class="vessel-card" data-basket-index="1" aria-pressed="false">
+                <div class="vessel-meta">
+                  <div class="row"><strong>Cream Linen Keepsake Box</strong><span class="tabular">PKR 650</span></div>
+                  <span class="muted">Sturdy box meant to live on their shelf</span>
+                </div>
+              </button>
+              <button type="button" class="vessel-card" data-basket-index="2" aria-pressed="false">
+                <div class="vessel-meta">
+                  <div class="row"><strong>No Basket — Ribbon &amp; Tissue Only</strong><span class="tabular">PKR 0</span></div>
+                  <span class="muted">Hand-wrapped cleanly with ribbon and card</span>
+                </div>
+              </button>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="step-footer-nav">
+          <span class="muted">Step 1 of 4</span>
+          <button type="button" class="arrow step-link-next" data-go-step="2">
+            Next: Pick your items {% render 'icons', name: 'right' %}
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Pick Items -->
+      <div class="step-panel" data-step-panel="2" hidden>
+        <div class="builder-block">
+          <div class="builder-step-head">
+            <div>
+              <h2>Pick what made you think of them</h2>
+              <p class="muted">Mix chocolates, coffee, tea, stationery, and warm comforts.</p>
+            </div>
+          </div>
+
+          <div class="capacity-bar-wrap">
+            <div class="row">
+              <strong data-builder-count>0 items picked</strong>
+              <button type="button" class="selected-filter-btn" data-only-selected>Show picked only</button>
+            </div>
+          </div>
+
+          <div class="builder-toolbar">
+            <div class="builder-search">
+              {% render 'icons', name: 'search' %}
+              <input type="search" data-builder-search placeholder="Search notebooks, mugs, chocolates, chai..." aria-label="Search basket items" />
+            </div>
+
+            <div class="segment-bar" role="group" aria-label="Filter items by category">
+              <button type="button" class="active" data-builder-cat="All">All</button>
+              {%- assign seen_types = '' -%}
+              {%- if items_collection != blank and items_collection.products_count > 0 -%}
+                {%- for prod in items_collection.products -%}
+                  {%- assign t = prod.type | default: 'Gifts' -%}
+                  {%- assign token = '|' | append: t | append: '|' -%}
+                  {%- unless seen_types contains token -%}
+                    {%- assign seen_types = seen_types | append: token -%}
+                    <button type="button" data-builder-cat="{{ t | escape }}">{{ t }}</button>
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- else -%}
+                <button type="button" data-builder-cat="Stationery & Desk">Stationery &amp; Desk</button>
+                <button type="button" data-builder-cat="Chocolates & Treats">Chocolates &amp; Treats</button>
+                <button type="button" data-builder-cat="Fragrance & Oud">Fragrance &amp; Oud</button>
+                <button type="button" data-builder-cat="Skincare & Candles">Skincare &amp; Candles</button>
+                <button type="button" data-builder-cat="Dry Fruits & Snacks">Dry Fruits &amp; Snacks</button>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div class="goods-list" data-builder-goods></div>
+        </div>
+
+        <div class="step-footer-nav">
+          <button type="button" class="arrow step-link-back" data-go-step="1">
+            {% render 'icons', name: 'left' %} Back to basket
+          </button>
+          <button type="button" class="arrow step-link-next" data-go-step="3">
+            Next: Wrap &amp; note {% render 'icons', name: 'right' %}
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Wrap & Handwritten Note -->
+      <div class="step-panel" data-step-panel="3" hidden>
+        <div class="builder-block">
+          <div class="builder-step-head">
+            <div>
+              <h2>Now, the part that’s all you</h2>
+              <p class="muted">Pick a ribbon finish and write a short message — we’ll copy it neatly by hand onto thick folded cotton paper.</p>
+            </div>
+          </div>
+
+          <div class="option-label">Ribbon finish</div>
+          <div class="sizes" role="group" aria-label="Choose ribbon">
+            {%- assign ribbons = 'Crimson satin & tulle,Warm gold organza,Olive linen twine,Ivory cotton ribbon' | split: ',' -%}
+            {%- for rib in ribbons -%}
+              <button type="button" data-builder-ribbon="{{ rib }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                {{ rib }}
+              </button>
+            {%- endfor -%}
+          </div>
+
+          <div class="gift-form-grid">
+            <label class="field">
+              <span>Who it’s for</span>
+              <input type="text" data-builder-input="to" placeholder="e.g. Ayesha" />
+            </label>
+            <label class="field">
+              <span>From</span>
+              <input type="text" data-builder-input="from" placeholder="e.g. Suf" />
+            </label>
+            <label class="field field-full">
+              <span>Say what you’d say in person</span>
+              <textarea data-builder-input="note" maxlength="220" placeholder="Thinking of you today — enjoy a quiet cup of chai."></textarea>
+            </label>
+            <label class="field">
+              <span>Have a special day in mind?</span>
+              <input type="date" data-builder-input="date" />
+            </label>
+          </div>
+
+          <div class="quick-note-suggestions">
+            <span class="muted">Need a gentle starting line?</span>
+            <div class="quick-note-list">
+              <button type="button" class="quick-note-btn" data-note-prompt="Thinking of you today — enjoy a quiet cup of chai and a fresh page.">Thinking of you &amp; chai</button>
+              <button type="button" class="quick-note-btn" data-note-prompt="Wishing you a calm, happy year ahead filled with small joys.">Birthday wish</button>
+              <button type="button" class="quick-note-btn" data-note-prompt="A small thank you for everything you do — you make days brighter.">Thank you</button>
+              <button type="button" class="quick-note-btn" data-note-prompt="Warmest wishes for your new home and every chapter ahead.">Wedding &amp; new home</button>
+            </div>
+          </div>
+
+          <div class="card-preview" style="margin-top: 1.25rem" aria-live="polite">
+            <span class="card-preview-label">Handwritten cotton card preview</span>
+            <span class="card-to" data-builder-preview="to">Dear someone special,</span>
+            <span class="card-msg" data-builder-preview="msg">Wrapped in warmth, folded for keeping.</span>
+            <span class="card-from" data-builder-preview="from">— Your name</span>
+          </div>
+        </div>
+
+        <div class="step-footer-nav">
+          <button type="button" class="arrow step-link-back" data-go-step="2">
+            {% render 'icons', name: 'left' %} Back to items
+          </button>
+          <button type="button" class="arrow step-link-next" data-go-step="4">
+            Next: Review {% render 'icons', name: 'right' %}
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Review -->
+      <div class="step-panel" data-step-panel="4" hidden>
+        <div class="builder-block">
+          <div class="builder-step-head">
+            <div>
+              <h2>Picture them opening it</h2>
+              <p class="muted">Have a quiet look over everything before we tie the ribbon.</p>
+            </div>
+          </div>
+
+          <div class="review-sections">
+            <div class="review-card">
+              <div class="row">
+                <strong>Basket &amp; presentation</strong>
+                <button type="button" class="underline" data-go-step="1">Change</button>
+              </div>
+              <p class="muted" data-review-basket></p>
+            </div>
+
+            <div class="review-card">
+              <div class="row">
+                <strong>Items inside</strong>
+                <button type="button" class="underline" data-go-step="2">Edit items</button>
+              </div>
+              <div data-review-items></div>
+            </div>
+
+            <div class="review-card">
+              <div class="row">
+                <strong>Ribbon &amp; handwritten card</strong>
+                <button type="button" class="underline" data-go-step="3">Edit note</button>
+              </div>
+              <p class="muted" data-review-wrap></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-nav">
+          <button type="button" class="arrow step-link-back" data-go-step="3">
+            {% render 'icons', name: 'left' %} Back to wrap &amp; note
+          </button>
+          <span class="muted">Ready whenever you are</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Summary Sidebar (Single Primary CTA) -->
+    <aside class="builder-summary" aria-label="Your custom basket summary">
+      <div class="summary-body">
+        <div class="row">
+          <span class="summary-title">Your basket</span>
+          <span class="tabular summary-total" data-summary-total>PKR 0</span>
+        </div>
+        <p class="muted summary-meta" data-summary-meta></p>
+
+        <div class="summary-items" data-summary-items></div>
+
+        <div class="shipping-meter">
+          <span data-summary-meter-text></span>
+          <div class="meter-track"><div class="meter-fill" data-summary-meter-fill style="width: 0%"></div></div>
+        </div>
+
+        <p class="shopify-form-status" data-builder-status hidden></p>
+
+        <button type="button" class="solid" data-summary-primary>
+          Continue to pick your items →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script type="application/json" data-builder-json>
+    {
+      "baskets": [
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign bp = all_products[block.settings.basket_product] -%}
+            {%- assign bprice = block.settings.fallback_price | times: 100 -%}
+            {%- assign bvid = null -%}
+            {%- if bp != blank -%}
+              {%- assign bprice = bp.price -%}
+              {%- assign bvid = bp.selected_or_first_available_variant.id -%}
+            {%- endif -%}
+            {
+              "name": {{ block.settings.title | json }},
+              "price": {{ bprice }},
+              "variantId": {{ bvid | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        {%- else -%}
+          { "name": "Woven Rattan Basket", "price": 75000, "variantId": null },
+          { "name": "Cream Linen Keepsake Box", "price": 65000, "variantId": null },
+          { "name": "No Basket — Ribbon & Tissue Only", "price": 0, "variantId": null }
+        {%- endif -%}
+      ],
+      "items": [
+        {%- if items_collection != blank and items_collection.products_count > 0 -%}
+          {%- for prod in items_collection.products limit: 48 -%}
+            {%- assign v = prod.selected_or_first_available_variant -%}
+            {
+              "id": {{ prod.id | append: '' | json }},
+              "variantId": {{ v.id | json }},
+              "title": {{ prod.title | json }},
+              "category": {{ prod.type | default: 'Gifts' | json }},
+              "subtitle": {{ prod.metafields.custom.tagline | default: '' | json }},
+              "price": {{ v.price }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        {%- else -%}
+          { "id": "linen-notebook", "variantId": null, "title": "Linen-Bound Everyday Notebook", "category": "Stationery & Desk", "subtitle": "A5 · 160 pages · 100 gsm cream paper", "price": 145000 },
+          { "id": "notebook-parker", "variantId": null, "title": "Hardcover Notebook & Parker Pen", "category": "Stationery & Desk", "subtitle": "Black journal with boxed metallic pen", "price": 220000 },
+          { "id": "card-folio", "variantId": null, "title": "Cotton Note Card Folio (10 Cards)", "category": "Stationery & Desk", "subtitle": "320 gsm cream cards & envelopes", "price": 85000 },
+          { "id": "brass-pen-set", "variantId": null, "title": "Brass Page Clip & Archival Gel Pen", "category": "Stationery & Desk", "subtitle": "0.5 mm smooth black ink", "price": 125000 },
+          { "id": "speckled-mug", "variantId": null, "title": "Speckled Stoneware Mug", "category": "Stationery & Desk", "subtitle": "340 ml hand-finished ceramic", "price": 135000 },
+          { "id": "desk-succulent", "variantId": null, "title": "Mini Potted Desk Succulent", "category": "Stationery & Desk", "subtitle": "Live green rosette in matte white pot", "price": 95000 },
+          { "id": "ferrero-16", "variantId": null, "title": "Ferrero Rocher (16-Piece Box)", "category": "Chocolates & Treats", "subtitle": "200 g golden hazelnut chocolates", "price": 245000 },
+          { "id": "danisa-cookies", "variantId": null, "title": "Danisa Traditional Butter Cookies", "category": "Chocolates & Treats", "subtitle": "200 g royal blue tin", "price": 145000 },
+          { "id": "butter-shortbread", "variantId": null, "title": "Hand-Tied Butter Shortbread", "category": "Chocolates & Treats", "subtitle": "6 thick rounds in parchment & twine", "price": 85000 },
+          { "id": "wildflower-honey", "variantId": null, "title": "Raw Wildflower Honey & Dipper", "category": "Chocolates & Treats", "subtitle": "240 g glass jar with wooden dipper", "price": 125000 },
+          { "id": "toblerone", "variantId": null, "title": "Toblerone Milk Chocolate Bar", "category": "Chocolates & Treats", "subtitle": "100 g Swiss honey & almond", "price": 65000 },
+          { "id": "dairy-milk", "variantId": null, "title": "Cadbury Dairy Milk Bar", "category": "Chocolates & Treats", "subtitle": "Classic smooth milk chocolate", "price": 32000 },
+          { "id": "kitkat", "variantId": null, "title": "Nestlé KitKat 4-Finger", "category": "Chocolates & Treats", "subtitle": "Crisp wafer in milk chocolate", "price": 29000 },
+          { "id": "snickers-twix", "variantId": null, "title": "Snickers & Twix Duo", "category": "Chocolates & Treats", "subtitle": "Two desk-drawer favorites", "price": 58000 },
+          { "id": "loacker-wafer", "variantId": null, "title": "Loacker Crispy Wafer Pack", "category": "Chocolates & Treats", "subtitle": "125 g hazelnut cream wafers", "price": 48000 },
+          { "id": "nescafe-coffee-set", "variantId": null, "title": "Nescafé Classic Jar & 3in1 Sachets", "category": "Chocolates & Treats", "subtitle": "50 g jar plus 3 instant sachets", "price": 145000 },
+          { "id": "gold-star-pick", "variantId": null, "title": "Mini Gold Star Foil Balloon Pick", "category": "Chocolates & Treats", "subtitle": "Festive celebration topper", "price": 35000 },
+          { "id": "club-de-nuit", "variantId": null, "title": "Club de Nuit Intense Perfume", "category": "Fragrance & Oud", "subtitle": "105 ml smoky citrus & oud", "price": 680000 },
+          { "id": "lattafa-asad", "variantId": null, "title": "Lattafa Asad Oud Perfume", "category": "Fragrance & Oud", "subtitle": "100 ml warm amber, spice & vanilla", "price": 460000 },
+          { "id": "j-janan", "variantId": null, "title": "J. Janan Fragrance (For Him)", "category": "Fragrance & Oud", "subtitle": "100 ml fresh woody scent", "price": 390000 },
+          { "id": "j-pour-femme", "variantId": null, "title": "J. Pour Femme (For Her)", "category": "Fragrance & Oud", "subtitle": "100 ml soft floral & rose musk", "price": 375000 },
+          { "id": "ordinary-duo", "variantId": null, "title": "The Ordinary Skincare Duo", "category": "Skincare & Candles", "subtitle": "30 ml serum & daily moisturizer", "price": 365000 },
+          { "id": "golden-dusk-candle", "variantId": null, "title": "Scents N Stories Golden Dusk Candle", "category": "Skincare & Candles", "subtitle": "200 g amber jar candle in gold box", "price": 185000 },
+          { "id": "amber-mist-candle", "variantId": null, "title": "Scents N Stories Amber Mist Candle", "category": "Skincare & Candles", "subtitle": "200 g warm amber & cedarwood candle", "price": 185000 },
+          { "id": "saeed-ghani-soaps", "variantId": null, "title": "Saeed Ghani Natural Soaps (6 Bars)", "category": "Skincare & Candles", "subtitle": "Botanical handmade soap tray", "price": 125000 },
+          { "id": "waffle-towel", "variantId": null, "title": "Oatmeal Waffle-Weave Cotton Towel", "category": "Skincare & Candles", "subtitle": "Soft unbleached cotton-linen", "price": 165000 },
+          { "id": "nivea-men-trio", "variantId": null, "title": "Nivea Men Grooming Trio", "category": "Skincare & Candles", "subtitle": "Spray, Deep face wash & Creme tin", "price": 245000 },
+          { "id": "dove-vaseline-duo", "variantId": null, "title": "Dove & Vaseline Daily Care Duo", "category": "Skincare & Candles", "subtitle": "Nourishing body lotion pair", "price": 145000 },
+          { "id": "wood-dry-fruit-4", "variantId": null, "title": "4-Compartment Wooden Dry Fruit Box", "category": "Dry Fruits & Snacks", "subtitle": "500 g almonds, pistachios, cashews & walnuts", "price": 325000 },
+          { "id": "wood-dry-fruit-3", "variantId": null, "title": "Wooden Dry Fruit & Dates Box", "category": "Dry Fruits & Snacks", "subtitle": "400 g almonds, pistachios & Medjool dates", "price": 265000 },
+          { "id": "mixed-nuts-pouch", "variantId": null, "title": "Roasted Mixed Dry Fruits Pouch", "category": "Dry Fruits & Snacks", "subtitle": "250 g kraft window pouch", "price": 135000 },
+          { "id": "nimko-chips-set", "variantId": null, "title": "Pakistani Tea-Time Snack Pack", "category": "Dry Fruits & Snacks", "subtitle": "United Nimko, Lay’s Masala, Kurkure & Slanty", "price": 115000 },
+          { "id": "sooper-candi-cocomo", "variantId": null, "title": "Biscuit Favorites Trio", "category": "Dry Fruits & Snacks", "subtitle": "Sooper, LU Candi & Bisconni Cocomo", "price": 68000 },
+          { "id": "shezan-mango-pair", "variantId": null, "title": "Shezan Mango Nectar (2 Bottles)", "category": "Dry Fruits & Snacks", "subtitle": "2 × 250 ml classic glass bottles", "price": 48000 },
+          { "id": "fruita-vitals-pair", "variantId": null, "title": "Nestlé Fruita Vitals Pair", "category": "Dry Fruits & Snacks", "subtitle": "Apple & Red Grape bottles", "price": 46000 }
+        {%- endif -%}
+      ]
+    }
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Custom basket builder",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Build a basket"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Make it feel like them."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro copy",
+      "default": "Choose a reusable basket or box if you’d like one, fill it with small comforts and stationery, and leave a few warm words for their cotton card."
+    },
+    {
+      "type": "collection",
+      "id": "builder_collection",
+      "label": "Individual items collection (products shown in Step 2)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "basket_option",
+      "name": "Basket or box option",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Option name",
+          "default": "Woven Rattan Basket"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Short note",
+          "default": "Natural cane basket lined with warm cloth"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (optional)"
+        },
+        {
+          "type": "product",
+          "id": "basket_product",
+          "label": "Linked Shopify basket product (optional — added to bag automatically)"
+        },
+        {
+          "type": "number",
+          "id": "fallback_price",
+          "label": "Display price if no linked product (PKR)",
+          "default": 750
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom basket builder",
+      "blocks": [
+        {
+          "type": "basket_option",
+          "settings": {
+            "title": "Woven Rattan Basket",
+            "description": "Natural hand-woven cane lined with warm cloth",
+            "fallback_price": 750
+          }
+        },
+        {
+          "type": "basket_option",
+          "settings": {
+            "title": "Cream Linen Keepsake Box",
+            "description": "Reusable cloth-bound box meant to stay on their shelf",
+            "fallback_price": 650
+          }
+        },
+        {
+          "type": "basket_option",
+          "settings": {
+            "title": "No Basket — Ribbon & Tissue Only",
+            "description": "Hand-wrapped neatly with satin ribbon and cotton card",
+            "fallback_price": 0
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

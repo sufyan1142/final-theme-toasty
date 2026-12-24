@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_basket_options": true,
+        "show_ribbon_options": true,
+        "show_customize_link": true
+      }
+    }
+  },
+  "order": ["main"]
+}

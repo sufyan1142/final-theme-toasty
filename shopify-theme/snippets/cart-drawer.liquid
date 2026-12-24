@@ -1,0 +1,84 @@
+<dialog id="cart-drawer" aria-labelledby="cart-drawer-title">
+  <div class="drawer">
+    <div class="row drawer-title">
+      <h2 id="cart-drawer-title">{{ 'cart.drawer_title' | t }}</h2>
+      <button type="button" data-close-drawer aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icons', name: 'close' %}
+      </button>
+    </div>
+
+    <div id="cart-drawer-body" class="cart-drawer-body">
+      {%- if cart.item_count == 0 -%}
+        <div class="bag-empty">
+          <p class="bag-empty-lead">{{ 'cart.empty_title' | t }}</p>
+          <p class="muted">{{ 'cart.empty_body' | t }}</p>
+          <a class="solid" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+          <a class="outline-btn" href="/pages/build-a-basket">{{ 'cart.empty_builder_cta' | t }}</a>
+        </div>
+      {%- else -%}
+        {%- assign threshold_cents = settings.free_shipping_threshold | default: 6000 | times: 100 -%}
+        {%- assign remaining = threshold_cents | minus: cart.total_price -%}
+        {%- assign pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+        {%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
+
+        <div class="shipping-meter bag-meter">
+          <span>
+            {%- if remaining <= 0 -%}
+              {{ 'cart.free_delivery_unlocked' | t }}
+            {%- else -%}
+              Add {{ remaining | money_without_trailing_zeros }} more for free delivery across Pakistan
+            {%- endif -%}
+          </span>
+          <div class="meter-track"><div class="meter-fill" style="width: {{ pct }}%"></div></div>
+        </div>
+
+        <div class="bag-lines">
+          {%- for item in cart.items -%}
+            <div class="line">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 200 | image_tag: class: 'flat-photo', alt: item.title }}
+              {%- else -%}
+                <div class="flat-photo"></div>
+              {%- endif -%}
+              <div>
+                <strong>{{ item.product.title }}</strong>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <p class="muted">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                {%- for prop in item.properties -%}
+                  {%- assign first_char = prop.first | slice: 0 -%}
+                  {%- if prop.last != blank and first_char != '_' -%}
+                    <p class="line-note">{{ prop.first }}: {{ prop.last }}</p>
+                  {%- endif -%}
+                {%- endfor -%}
+                <div class="stepper">
+                  <button type="button" data-cart-qty="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Decrease">−</button>
+                  <span class="tabular">{{ item.quantity }}</span>
+                  <button type="button" data-cart-qty="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Increase">+</button>
+                </div>
+              </div>
+              <div>
+                <span class="tabular">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                <button type="button" class="underline" data-cart-qty="{{ forloop.index }}" data-qty="0">{{ 'cart.remove' | t }}</button>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <label class="note-toggle" style="margin-bottom: 14px">
+          <input type="checkbox" data-cart-hide-prices {% if cart.attributes['Hide prices'] == 'Yes' %}checked{% endif %} />
+          <span>{{ 'cart.hide_prices' | t }}</span>
+        </label>
+
+        <div class="subtotal">
+          <div class="row">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span class="tabular">{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+          <a class="solid" href="/checkout">{{ 'cart.checkout' | t }}</a>
+          <a class="underline" href="{{ routes.cart_url }}">View full bag</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</dialog>

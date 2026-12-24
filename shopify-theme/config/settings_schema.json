@@ -1,0 +1,130 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Toasty Keeps",
+    "theme_version": "1.0.0",
+    "theme_author": "Toasty Keeps Studio",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand & Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo_mark",
+        "label": "Header mascot mark (optional — defaults to bundled Toasty Keeps mark)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_lockup",
+        "label": "Footer horizontal logo lockup (optional — defaults to bundled lockup)"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand line",
+        "default": "Wrapped in warmth, folded for keeping."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Cotton paper ground",
+        "default": "#faf6f0"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Warm linen surface",
+        "default": "#f2ebe0"
+      },
+      {
+        "type": "color",
+        "id": "color_card",
+        "label": "Card surface",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Espresso ink",
+        "default": "#2b1e16"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted ink",
+        "default": "#6e5c50"
+      },
+      {
+        "type": "color",
+        "id": "color_rule",
+        "label": "Fine paper rule",
+        "default": "#e2d6c5"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Crimson satin accent",
+        "default": "#a93226"
+      }
+    ]
+  },
+  {
+    "name": "Delivery & Shipping",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free delivery threshold (in store currency)",
+        "default": 6000
+      },
+      {
+        "type": "text",
+        "id": "delivery_standard_note",
+        "label": "Default delivery timeframe",
+        "default": "2–3 working days across Pakistan · Cash on Delivery available"
+      },
+      {
+        "type": "text",
+        "id": "payment_methods_note",
+        "label": "Footer payment note",
+        "default": "Cash on Delivery · Bank Transfer · JazzCash · Easypaisa · Cards"
+      }
+    ]
+  },
+  {
+    "name": "Contact & Shop Details",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contact_whatsapp",
+        "label": "WhatsApp number",
+        "default": "+92 300 000 0000"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Email address",
+        "default": "hello@toastykeeps.pk"
+      },
+      {
+        "type": "text",
+        "id": "contact_instagram",
+        "label": "Instagram handle",
+        "default": "@toastykeeps"
+      },
+      {
+        "type": "text",
+        "id": "contact_hours",
+        "label": "Reply hours",
+        "default": "Monday to Saturday, 10 am – 6 pm PKT"
+      }
+    ]
+  }
+]

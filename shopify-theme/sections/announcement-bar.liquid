@@ -1,0 +1,19 @@
+{%- if section.settings.text != blank -%}
+  <div class="announcement wide" role="region" aria-label="Store announcement">
+    <span>{{ section.settings.text }}</span>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement copy",
+      "default": "Free delivery over PKR 6,000 · Cash on Delivery available"
+    }
+  ]
+}
+{% endschema %}

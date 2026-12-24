@@ -1,0 +1,47 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "bag": "Bag"
+    },
+    "search": {
+      "title": "What would make them smile?",
+      "placeholder": "Try birthday, wedding, notebook, chai, chocolate...",
+      "empty_hint": "Type an occasion, item, or name to search the wrapping table.",
+      "no_results": "Nothing matched that just yet. Try another word, or build a custom basket."
+    },
+    "404": {
+      "title": "This page wandered off with the ribbon",
+      "body": "Let's get you back to the wrapping table.",
+      "cta": "Take me home"
+    }
+  },
+  "cart": {
+    "title": "Almost theirs",
+    "drawer_title": "Bag",
+    "empty_title": "Your bag is empty for now. Who's on your mind today?",
+    "empty_body": "Start with a ready-made set or build one piece by piece at our wrapping table.",
+    "empty_cta": "Show me ready-made sets",
+    "empty_builder_cta": "Make their day",
+    "subtotal": "Subtotal",
+    "checkout": "Continue to checkout",
+    "continue_shopping": "Keep browsing",
+    "remove": "Remove",
+    "hide_prices": "It's a surprise — don't show prices inside",
+    "free_delivery_unlocked": "Free delivery across Pakistan unlocked",
+    "free_delivery_remaining": "Add {{ amount }} more for free delivery across Pakistan"
+  },
+  "products": {
+    "add_to_bag": "Add to bag",
+    "sold_out": "Currently out of stock",
+    "customize_set": "Customize items in this set",
+    "handwritten_note": "Add a handwritten note",
+    "to_label": "Who it's for",
+    "from_label": "From",
+    "note_label": "Say what you'd say in person. We'll write it neatly by hand.",
+    "delivery_date": "Have a special day in mind?"
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="{{ settings.color_paper | default: '#faf6f0' }}" />
+
+    <title>
+      {{ page_title }}
+      {%- unless page_title contains shop.name %} — {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}" />
+    {% endif %}
+
+    <link rel="canonical" href="{{ canonical_url }}" />
+
+    {% if settings.logo_mark != blank %}
+      <link rel="icon" href="{{ settings.logo_mark | image_url: width: 64 }}" type="image/png" />
+    {% else %}
+      <link rel="icon" href="{{ 'toasty-mark.png' | asset_url }}" type="image/png" />
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    />
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      :root {
+        --paper: {{ settings.color_paper | default: '#faf6f0' }};
+        --surface: {{ settings.color_surface | default: '#f2ebe0' }};
+        --card: {{ settings.color_card | default: '#ffffff' }};
+        --ink: {{ settings.color_ink | default: '#2b1e16' }};
+        --muted: {{ settings.color_muted | default: '#6e5c50' }};
+        --rule: {{ settings.color_rule | default: '#e2d6c5' }};
+        --red: {{ settings.color_accent | default: '#a93226' }};
+      }
+    </style>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip" href="#main">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% render 'cart-drawer' %}
+    {% render 'search-drawer' %}
+
+    <script>
+      window.ToastyTheme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
+        },
+        currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 6000 | times: 100 }},
+        strings: {
+          freeUnlocked: {{ 'cart.free_delivery_unlocked' | t | json }},
+          remove: {{ 'cart.remove' | t | json }},
+          emptyTitle: {{ 'cart.empty_title' | t | json }},
+          emptyBody: {{ 'cart.empty_body' | t | json }},
+          emptyCta: {{ 'cart.empty_cta' | t | json }},
+          emptyBuilderCta: {{ 'cart.empty_builder_cta' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<article class="book" style="max-width: 760px; margin: 0 auto">
+  <a class="arrow breadcrumb" href="{{ blog.url }}">{% render 'icons', name: 'left' %} {{ blog.title }}</a>
+  <h1>{{ article.title }}</h1>
+  <p class="muted" style="margin: 0.6rem 0 1.5rem">{{ article.published_at | date: '%B %d, %Y' }}</p>
+
+  {%- if article.image -%}
+    <div class="film" style="aspect-ratio: 16 / 10; margin-bottom: 1.8rem">
+      {{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', alt: article.title }}
+    </div>
+  {%- endif -%}
+
+  <div class="rte">{{ article.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Main article",
+  "settings": []
+}
+{% endschema %}

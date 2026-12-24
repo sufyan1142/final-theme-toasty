@@ -1,0 +1,82 @@
+<header class="site-header">
+  <a class="mark" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+    {%- if settings.logo_mark != blank -%}
+      {{ settings.logo_mark | image_url: width: 120 | image_tag: alt: shop.name }}
+    {%- else -%}
+      <img src="{{ 'toasty-mark.png' | asset_url }}" alt="{{ shop.name }}" width="36" height="36" />
+    {%- endif -%}
+    <span class="brand-label">{{ section.settings.brand_name | default: shop.name }}</span>
+  </a>
+
+  <nav aria-label="Primary navigation">
+    {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">Gift Baskets</a>
+      <a href="/pages/build-a-basket">Build a Basket</a>
+      <a href="/collections/stationery">Stationery</a>
+      <a href="/pages/journal">Journal</a>
+      <a href="/pages/about">About</a>
+    {%- endif -%}
+  </nav>
+
+  <div class="header-actions">
+    <button type="button" class="search" data-open-drawer="search-drawer" aria-label="{{ 'general.accessibility.search' | t }}">
+      {% render 'icons', name: 'search' %}
+      <span>{{ 'general.accessibility.search' | t }}</span>
+    </button>
+
+    <button type="button" class="bag" data-open-drawer="cart-drawer" aria-label="{{ 'general.accessibility.bag' | t }}">
+      <span>{{ 'general.accessibility.bag' | t }}</span>
+      <span class="tabular" data-cart-count>{%- if cart.item_count > 0 -%}({{ cart.item_count }}){%- endif -%}</span>
+    </button>
+
+    <button type="button" class="mobile" data-open-drawer="mobile-menu-drawer" aria-label="{{ 'general.accessibility.menu' | t }}">
+      {% render 'icons', name: 'menu' %}
+    </button>
+  </div>
+</header>
+
+<dialog id="mobile-menu-drawer" aria-label="Mobile menu">
+  <div class="drawer menu">
+    <div class="row drawer-title">
+      <h2>{{ section.settings.brand_name | default: shop.name }}</h2>
+      <button type="button" data-close-drawer aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icons', name: 'close' %}
+      </button>
+    </div>
+    {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">Gift Baskets</a>
+      <a href="/pages/build-a-basket">Build a Basket</a>
+      <a href="/collections/stationery">Stationery</a>
+      <a href="/pages/journal">Journal</a>
+      <a href="/pages/about">About &amp; Bulk Orders</a>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand wordmark",
+      "default": "Toasty Keeps"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

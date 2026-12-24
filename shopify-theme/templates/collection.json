@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "default_intro": "Everything on our table right now — ready-made gift sets, lovely stationery, and small extras packed by hand.",
+        "products_per_page": 16
+      }
+    }
+  },
+  "order": ["main"]
+}

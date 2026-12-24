@@ -1,0 +1,110 @@
+<section class="checkout">
+  <h1>{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="empty">
+      <p class="bag-empty-lead">{{ 'cart.empty_title' | t }}</p>
+      <p class="muted">{{ 'cart.empty_body' | t }}</p>
+      <div class="hero-actions" style="justify-content: flex-start">
+        <a class="solid hero-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a>
+        <a class="outline-btn hero-btn" href="/pages/build-a-basket">{{ 'cart.empty_builder_cta' | t }}</a>
+      </div>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="checkout-grid">
+      <div>
+        {%- for item in cart.items -%}
+          <div class="line">
+            {%- if item.image -%}
+              {{ item.image | image_url: width: 220 | image_tag: class: 'flat-photo', alt: item.title }}
+            {%- else -%}
+              <div class="flat-photo"></div>
+            {%- endif -%}
+            <div>
+              <strong><a href="{{ item.url }}">{{ item.product.title }}</a></strong>
+              {%- unless item.variant.title == 'Default Title' -%}
+                <p class="muted">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              {%- for prop in item.properties -%}
+                {%- assign first_char = prop.first | slice: 0 -%}
+                {%- if prop.last != blank and first_char != '_' -%}
+                  <p class="line-note">{{ prop.first }}: {{ prop.last }}</p>
+                {%- endif -%}
+              {%- endfor -%}
+              <div class="stepper">
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" aria-label="Decrease">−</a>
+                <span class="tabular">{{ item.quantity }}</span>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" aria-label="Increase">+</a>
+              </div>
+            </div>
+            <div>
+              <span class="tabular">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+              <a class="underline" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">{{ 'cart.remove' | t }}</a>
+            </div>
+          </div>
+        {%- endfor -%}
+
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem">
+          <label class="note-toggle">
+            <input type="hidden" name="attributes[Hide prices]" value="No" />
+            <input type="checkbox" name="attributes[Hide prices]" value="Yes" {% if cart.attributes['Hide prices'] == 'Yes' %}checked{% endif %} />
+            <span>{{ 'cart.hide_prices' | t }}</span>
+          </label>
+
+          <label class="field">
+            <span>Extra packing note for our table (optional)</span>
+            <textarea name="note" placeholder="Gate instructions, surprise timing, or ribbon preference...">{{ cart.note }}</textarea>
+          </label>
+        </div>
+      </div>
+
+      <aside class="checkout-summary">
+        <h2>Your parcel summary</h2>
+        {%- assign threshold_cents = settings.free_shipping_threshold | default: 6000 | times: 100 -%}
+        {%- assign remaining = threshold_cents | minus: cart.total_price -%}
+        {%- assign pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+        {%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
+
+        <div class="shipping-meter" style="margin-top: 1rem">
+          <span>
+            {%- if remaining <= 0 -%}
+              {{ 'cart.free_delivery_unlocked' | t }}
+            {%- else -%}
+              Add {{ remaining | money_without_trailing_zeros }} more for free delivery across Pakistan
+            {%- endif -%}
+          </span>
+          <div class="meter-track"><div class="meter-fill" style="width: {{ pct }}%"></div></div>
+        </div>
+
+        <div class="checkout-totals">
+          <div class="row">
+            <span>Subtotal</span>
+            <span class="tabular">{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+          <div class="row muted">
+            <span>Delivery</span>
+            <span>{% if remaining <= 0 %}Free{% else %}Calculated at checkout{% endif %}</span>
+          </div>
+          <div class="row checkout-grand">
+            <strong>Estimated total</strong>
+            <strong class="tabular">{{ cart.total_price | money_without_trailing_zeros }}</strong>
+          </div>
+        </div>
+
+        <button type="submit" name="checkout" class="solid" style="margin-top: 1.25rem">
+          {{ 'cart.checkout' | t }}
+        </button>
+        <p class="muted" style="font-size: 0.84rem; margin-top: 0.8rem; text-align: center">
+          {{ settings.payment_methods_note }}
+        </p>
+      </aside>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{
+  "current": {
+    "brand_tagline": "Wrapped in warmth, folded for keeping.",
+    "color_paper": "#faf6f0",
+    "color_surface": "#f2ebe0",
+    "color_card": "#ffffff",
+    "color_ink": "#2b1e16",
+    "color_muted": "#6e5c50",
+    "color_rule": "#e2d6c5",
+    "color_accent": "#a93226",
+    "free_shipping_threshold": 6000,
+    "delivery_standard_note": "2–3 working days across Pakistan · Cash on Delivery available",
+    "payment_methods_note": "Cash on Delivery · Bank Transfer · JazzCash · Easypaisa · Cards",
+    "contact_whatsapp": "+92 300 000 0000",
+    "contact_email": "hello@toastykeeps.pk",
+    "contact_instagram": "@toastykeeps",
+    "contact_hours": "Monday to Saturday, 10 am – 6 pm PKT",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Free delivery over PKR 6,000 · Cash on Delivery available"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "main-menu"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "col1_title": "Shop",
+          "col2_title": "Care & help",
+          "col3_title": "Our table",
+          "location_line": "Packed by hand in Pakistan"
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}

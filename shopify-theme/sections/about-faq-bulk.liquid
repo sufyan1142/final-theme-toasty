@@ -1,0 +1,258 @@
+<article class="about">
+  <div class="collection-head">
+    <span class="eyebrow-note">Toasty Keeps</span>
+    <h1>{{ section.settings.heading }}</h1>
+  </div>
+
+  <nav class="contents" aria-label="On this page">
+    <a href="#story">Our story</a>
+    <a href="#faq">Questions &amp; care</a>
+    <a href="#corporate">Bulk &amp; weddings</a>
+    <a href="#contact">Say hello</a>
+  </nav>
+
+  <section id="story" class="about-lead">
+    <div>
+      <h2>{{ section.settings.story_heading }}</h2>
+      <p>{{ section.settings.story_p1 }}</p>
+      <p>{{ section.settings.story_p2 }}</p>
+      <p>{{ section.settings.story_p3 }}</p>
+      <div class="hero-actions">
+        <a class="solid hero-btn" href="/pages/build-a-basket">Make their day</a>
+        <a class="outline-btn hero-btn" href="{{ routes.all_products_collection_url }}">Show me ready-made sets</a>
+      </div>
+    </div>
+
+    <div class="film" style="aspect-ratio: 4 / 3">
+      {%- if section.settings.story_image != blank -%}
+        {{ section.settings.story_image | image_url: width: 1100 | image_tag: loading: 'lazy', alt: section.settings.story_heading }}
+      {%- else -%}
+        <img src="{{ 'wrapping-table-atelier.jpg' | asset_url }}" alt="{{ section.settings.story_heading | escape }}" loading="lazy" />
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section id="faq" class="faq-section">
+    <div class="chapter-label">
+      <span class="eyebrow-note">Questions before you ask</span>
+      <h2>Little details, answered clearly</h2>
+    </div>
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        <details {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary>
+            <span>{{ block.settings.question }}</span>
+            {% render 'icons', name: 'plus' %}
+          </summary>
+          <p>{{ block.settings.answer }}</p>
+        </details>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section id="corporate" class="corporate-section">
+    <div class="corporate-grid">
+      <div>
+        <span class="eyebrow-note">Bulk &amp; corporate gifts</span>
+        <h2>{{ section.settings.bulk_heading }}</h2>
+        <p class="corporate-lead">{{ section.settings.bulk_lead }}</p>
+
+        <div class="tier-table">
+          <div class="row"><span>10 – 24 baskets</span><strong>Custom ribbon &amp; branded note card</strong></div>
+          <div class="row"><span>25 – 49 baskets</span><strong>8% studio courtesy + split-city shipping</strong></div>
+          <div class="row"><span>50+ baskets</span><strong>12% studio courtesy + bespoke curation</strong></div>
+        </div>
+      </div>
+
+      <div class="estimator-box">
+        <h3>Plan it with us</h3>
+        <p class="muted" style="margin: 0.4rem 0 1.2rem">Tell us roughly how many people you’re gifting and when — we’ll reply with two calm options within one working day.</p>
+
+        {% form 'contact' %}
+          {%- if form.posted_successfully? -%}
+            <div class="shopify-form-status">
+              Thank you — we have your note and will reply within one working day with ideas and pricing.
+            </div>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="shopify-form-status">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[subject]" value="Bulk / Wedding Gifting Enquiry" />
+
+          <div class="gift-form-grid" style="margin-top: 0">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="contact[name]" required placeholder="Your name" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="contact[email]" required placeholder="you@example.com" />
+            </label>
+            <label class="field">
+              <span>WhatsApp / Phone</span>
+              <input type="tel" name="contact[phone]" placeholder="+92 300 ..." />
+            </label>
+            <label class="field">
+              <span>City</span>
+              <input type="text" name="contact[city]" placeholder="Lahore, Karachi, Islamabad..." />
+            </label>
+            <label class="field">
+              <span>Occasion</span>
+              <input type="text" name="contact[occasion]" placeholder="Wedding favours, Eid, team onboarding..." />
+            </label>
+            <label class="field">
+              <span>Roughly how many baskets?</span>
+              <input type="number" name="contact[quantity]" min="5" value="20" />
+            </label>
+            <label class="field field-full">
+              <span>Anything we should know?</span>
+              <textarea name="contact[body]" placeholder="Budget per basket, target date, or anything you’d love included."></textarea>
+            </label>
+          </div>
+
+          <button type="submit" class="solid" style="margin-top: 1rem">Plan it with us</button>
+        {% endform %}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="corporate-section">
+    <div class="newsletter-band" style="margin-top: 0">
+      <div class="newsletter-copy">
+        <span class="eyebrow-note">Say hello</span>
+        <h2>Have a question or a tricky gift to choose?</h2>
+        <p>Write to us like you’d ask a friend at a corner shop. We’re always happy to suggest something that fits your person and budget.</p>
+      </div>
+      <div class="contact-details-col">
+        <div><strong>WhatsApp:</strong> <span class="muted">{{ settings.contact_whatsapp }}</span></div>
+        <div><strong>Email:</strong> <span class="muted">{{ settings.contact_email }}</span></div>
+        <div><strong>Instagram:</strong> <span class="muted">{{ settings.contact_instagram }}</span></div>
+        <div><strong>Hours:</strong> <span class="muted">{{ settings.contact_hours }}</span></div>
+      </div>
+    </div>
+  </section>
+</article>
+
+{% schema %}
+{
+  "name": "About, FAQ & bulk",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page title",
+      "default": "A little about us"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Story heading",
+      "default": "Care shown in small details, packed by hand in Pakistan."
+    },
+    {
+      "type": "textarea",
+      "id": "story_p1",
+      "label": "Story paragraph 1",
+      "default": "Toasty Keeps began at a quiet table with kraft paper, satin ribbon, and a simple wish: to make sending a gift in Pakistan feel as warm as handing it over in person."
+    },
+    {
+      "type": "textarea",
+      "id": "story_p2",
+      "label": "Story paragraph 2",
+      "default": "We borrow the quiet hospitality of traditional paper and gifting shops — answering your questions clearly before you need to ask, treating the box and ribbon as part of the present, and changing what is on the shelf with the seasons."
+    },
+    {
+      "type": "textarea",
+      "id": "story_p3",
+      "label": "Story paragraph 3",
+      "default": "Every basket is packed by hand, every message is written neatly onto folded cotton paper, and we leave out the price tag whenever you tell us it is a surprise."
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Studio / wrapping photo"
+    },
+    {
+      "type": "text",
+      "id": "bulk_heading",
+      "label": "Bulk heading",
+      "default": "For all your people"
+    },
+    {
+      "type": "textarea",
+      "id": "bulk_lead",
+      "label": "Bulk intro",
+      "default": "Planning wedding favours, Eid hampers for family, or welcome boxes for your team? Tell us who they’re for and we’ll put together calm, thoughtful options."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About, FAQ & bulk",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How long does delivery take across Pakistan?",
+            "answer": "Most orders arrive in 2–3 working days across major cities, and 3–5 working days for smaller towns. Orders over PKR 6,000 ship free."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer Cash on Delivery?",
+            "answer": "Yes — Cash on Delivery is available across Pakistan, alongside bank transfer, JazzCash, Easypaisa, and debit or credit cards."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Will my recipient see the price inside?",
+            "answer": "Never, if you tick the surprise checkbox in your bag. We send the receipt only to your email and tuck just your handwritten cotton card inside the gift."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I swap an item inside a ready-made set?",
+            "answer": "Of course. Use Build a Basket to pick your own combination, or leave a short note at checkout and we’ll message you on WhatsApp before packing."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What if I want to send a gift without a basket?",
+            "answer": "Every basket or box is completely optional. Pick 'No Basket — Ribbon & Tissue Only' and we’ll still hand-wrap your items with satin ribbon and a handwritten card."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What if something arrives damaged?",
+            "answer": "Send us a quick photo on WhatsApp within 48 hours and we’ll replace or refund it right away — no awkward forms."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,149 @@
+<section class="how-band wide">
+  <div class="how-inner">
+    <div class="how-head">
+      <span class="eyebrow-note">{{ section.settings.eyebrow }}</span>
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="how-details">{{ section.settings.subcopy }}</p>
+    </div>
+
+    <ol class="how-steps">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="step-num">0{{ forloop.index }}</span>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    <div class="how-media">
+      <div class="film">
+        {%- if section.settings.table_image != blank -%}
+          {{
+            section.settings.table_image
+            | image_url: width: 1200
+            | image_tag: loading: 'lazy', alt: section.settings.media_heading
+          }}
+        {%- else -%}
+          <img src="{{ 'wrapping-table-atelier.jpg' | asset_url }}" alt="{{ section.settings.media_heading | escape }}" loading="lazy" />
+        {%- endif -%}
+      </div>
+      <div class="how-media-copy">
+        <span class="eyebrow-note">{{ section.settings.media_eyebrow }}</span>
+        <h3>{{ section.settings.media_heading }}</h3>
+        <p>{{ section.settings.media_body }}</p>
+        <a class="arrow" href="{{ section.settings.media_link | default: '/pages/journal' }}">
+          {{ section.settings.media_cta }}
+          {% render 'icons', name: 'upRight' %}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three calm steps from our table to their door"
+    },
+    {
+      "type": "textarea",
+      "id": "subcopy",
+      "label": "Lead sentence",
+      "default": "We tie every ribbon by hand, so it feels like it came from you."
+    },
+    {
+      "type": "image_picker",
+      "id": "table_image",
+      "label": "Wrapping table photo"
+    },
+    {
+      "type": "text",
+      "id": "media_eyebrow",
+      "label": "Story eyebrow",
+      "default": "The wrapping table"
+    },
+    {
+      "type": "text",
+      "id": "media_heading",
+      "label": "Story heading",
+      "default": "Every fold and ribbon is part of the gift"
+    },
+    {
+      "type": "textarea",
+      "id": "media_body",
+      "label": "Story paragraph",
+      "default": "We treat the box, tissue, ribbon and folded cotton card with the same care as what sits inside — packed gently so nothing shifts on its way across Pakistan."
+    },
+    {
+      "type": "text",
+      "id": "media_cta",
+      "label": "Story link label",
+      "default": "Visit the journal"
+    },
+    {
+      "type": "url",
+      "id": "media_link",
+      "label": "Story link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step copy"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How it works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Pick what reminds you of them",
+            "description": "Choose a ready-made hamper, or build your own basket piece by piece."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what you’d like to say",
+            "description": "Write a short message at checkout — we’ll copy it neatly by hand onto thick cotton paper."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "We wrap it gently and send it on its way",
+            "description": "Packed with care and delivered across Pakistan in 2–3 working days."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

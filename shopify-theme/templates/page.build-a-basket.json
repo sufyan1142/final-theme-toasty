@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "builder": {
+      "type": "custom-basket-builder",
+      "blocks": {
+        "b1": {
+          "type": "basket_option",
+          "settings": {
+            "title": "Woven Willow Basket",
+            "description": "A classic hamper for big celebrations",
+            "fallback_price": 1100
+          }
+        },
+        "b2": {
+          "type": "basket_option",
+          "settings": {
+            "title": "Cream Linen Keepsake Box",
+            "description": "For memories they’ll want to store inside",
+            "fallback_price": 650
+          }
+        },
+        "b3": {
+          "type": "basket_option",
+          "settings": {
+            "title": "Slatted Pine Wood Crate",
+            "description": "Warm and homely, lovely for snacks and mornings",
+            "fallback_price": 850
+          }
+        },
+        "b4": {
+          "type": "basket_option",
+          "settings": {
+            "title": "No basket (Wrap only)",
+            "description": "Light and simple, tucked in tissue, tulle and ribbon",
+            "fallback_price": 0
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": {
+        "eyebrow": "Build a basket",
+        "heading": "Make it feel like them.",
+        "intro": "Choose a reusable basket or box if you’d like one, fill it with small comforts and stationery, and leave a few warm words for their cotton card."
+      }
+    }
+  },
+  "order": ["builder"]
+}

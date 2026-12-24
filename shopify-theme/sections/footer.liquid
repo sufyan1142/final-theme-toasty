@@ -1,0 +1,107 @@
+<footer class="site-footer">
+  <div class="foot-top">
+    <div class="foot-mark-col">
+      <a href="{{ routes.root_url }}" class="brand-lockup-wrap" aria-label="{{ shop.name }}">
+        {%- if settings.logo_lockup != blank -%}
+          {{ settings.logo_lockup | image_url: width: 480 | image_tag: class: 'brand-lockup', alt: shop.name }}
+        {%- else -%}
+          <img class="brand-lockup" src="{{ 'toasty-lockup.png' | asset_url }}" alt="{{ shop.name }}" width="240" height="120" />
+        {%- endif -%}
+      </a>
+      <p class="muted foot-tagline">{{ settings.brand_tagline | default: 'Wrapped in warmth, folded for keeping.' }}</p>
+    </div>
+
+    <div>
+      <span class="foot-col-title">{{ section.settings.col1_title }}</span>
+      {%- if section.settings.col1_menu != blank and linklists[section.settings.col1_menu].links.size > 0 -%}
+        {%- for link in linklists[section.settings.col1_menu].links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}">Ready-made sets</a>
+        <a href="/pages/build-a-basket">Build a basket</a>
+        <a href="/collections/stationery">Stationery</a>
+        <a href="/pages/about#corporate">Bulk &amp; wedding gifts</a>
+      {%- endif -%}
+    </div>
+
+    <div>
+      <span class="foot-col-title">{{ section.settings.col2_title }}</span>
+      {%- if section.settings.col2_menu != blank and linklists[section.settings.col2_menu].links.size > 0 -%}
+        {%- for link in linklists[section.settings.col2_menu].links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="/pages/track-order">Where’s my parcel?</a>
+        <a href="/pages/about#faq">Delivery &amp; payment</a>
+        <a href="/pages/about#faq">Returns &amp; exchanges</a>
+        <a href="/pages/about#contact">Say hello</a>
+      {%- endif -%}
+    </div>
+
+    <div>
+      <span class="foot-col-title">{{ section.settings.col3_title }}</span>
+      {%- if section.settings.col3_menu != blank and linklists[section.settings.col3_menu].links.size > 0 -%}
+        {%- for link in linklists[section.settings.col3_menu].links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="/pages/about">A little about us</a>
+        <a href="/pages/journal">From our wrapping table</a>
+        <a href="/policies/privacy-policy">Privacy &amp; terms</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="row foot-bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name }} · {{ section.settings.location_line }}</span>
+    <span>{{ settings.payment_methods_note }}</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "col1_title",
+      "label": "Column 1 heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "col1_menu",
+      "label": "Column 1 menu"
+    },
+    {
+      "type": "text",
+      "id": "col2_title",
+      "label": "Column 2 heading",
+      "default": "Care & help"
+    },
+    {
+      "type": "link_list",
+      "id": "col2_menu",
+      "label": "Column 2 menu"
+    },
+    {
+      "type": "text",
+      "id": "col3_title",
+      "label": "Column 3 heading",
+      "default": "Our table"
+    },
+    {
+      "type": "link_list",
+      "id": "col3_menu",
+      "label": "Column 3 menu"
+    },
+    {
+      "type": "text",
+      "id": "location_line",
+      "label": "Footer origin line",
+      "default": "Packed by hand in Pakistan"
+    }
+  ]
+}
+{% endschema %}

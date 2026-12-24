@@ -1,0 +1,26 @@
+<dialog id="search-drawer" aria-labelledby="search-drawer-title">
+  <div class="drawer">
+    <div class="row drawer-title">
+      <h2 id="search-drawer-title">{{ 'general.search.title' | t }}</h2>
+      <button type="button" data-close-drawer aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icons', name: 'close' %}
+      </button>
+    </div>
+
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product" />
+      <label class="sr-only" for="drawer-search-q">{{ 'general.search.title' | t }}</label>
+      <input
+        id="drawer-search-q"
+        class="drawer-search-input"
+        type="search"
+        name="q"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+      />
+      <button type="submit" class="solid">{{ 'general.accessibility.search' | t }}</button>
+    </form>
+
+    <p class="muted" style="margin-top: 1.25rem">{{ 'general.search.empty_hint' | t }}</p>
+  </div>
+</dialog>

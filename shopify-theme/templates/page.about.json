@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "about": {
+      "type": "about-faq-bulk",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does delivery take across Pakistan?",
+            "answer": "Most orders arrive in 2–3 working days across major cities, and 3–5 working days for smaller towns. Orders over PKR 6,000 ship free."
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer Cash on Delivery?",
+            "answer": "Yes — Cash on Delivery is available across Pakistan, alongside bank transfer, JazzCash, Easypaisa, and debit or credit cards."
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Will my recipient see the price inside?",
+            "answer": "Never, if you tick the surprise checkbox in your bag. We send the receipt only to your email and tuck just your handwritten cotton card inside the gift."
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I swap an item inside a ready-made set?",
+            "answer": "Of course. Use Build a Basket to pick your own combination, or leave a short note at checkout and we’ll message you on WhatsApp before packing."
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I want to send a gift without a basket?",
+            "answer": "Every basket or box is completely optional. Pick 'No Basket — Ribbon & Tissue Only' and we’ll still hand-wrap your items with satin ribbon and a handwritten card."
+          }
+        },
+        "q6": {
+          "type": "faq",
+          "settings": {
+            "question": "What if something arrives damaged?",
+            "answer": "Send us a quick photo on WhatsApp within 48 hours and we’ll replace or refund it right away — no awkward forms."
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"],
+      "settings": {
+        "heading": "A little about us",
+        "story_heading": "Care shown in small details, packed by hand in Pakistan.",
+        "story_p1": "Toasty Keeps began at a quiet table with kraft paper, satin ribbon, and a simple wish: to make sending a gift in Pakistan feel as warm as handing it over in person.",
+        "story_p2": "We borrow the quiet hospitality of traditional paper and gifting shops — answering your questions clearly before you need to ask, treating the box and ribbon as part of the present, and changing what is on the shelf with the seasons.",
+        "story_p3": "Every basket is packed by hand, every message is written neatly onto folded cotton paper, and we leave out the price tag whenever you tell us it is a surprise.",
+        "bulk_heading": "For all your people",
+        "bulk_lead": "Planning wedding favours, Eid hampers for family, or welcome boxes for your team? Tell us who they’re for and we’ll put together calm, thoughtful options."
+      }
+    }
+  },
+  "order": ["about"]
+}

@@ -1,0 +1,115 @@
+{%- assign coll = collections[section.settings.collection] -%}
+<section class="featured-collection-section">
+  <div class="row section-heading">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow-note">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="section-sub">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.link_label != blank -%}
+      <a class="arrow" href="{{ section.settings.link_url | default: coll.url | default: '/collections/all' }}">
+        {{ section.settings.link_label }}
+        {% render 'icons', name: 'upRight' %}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="grid{% if section.settings.columns == '3' %} trio{% endif %}">
+    {%- if coll != blank and coll.products_count > 0 -%}
+      {%- for product in coll.products limit: section.settings.products_to_show -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- if section.settings.columns == '3' -%}
+        {%- assign showcase_items = 'The Slow Morning Basket|PKR 6,450|Fresh Pages seasonal edit|slow-morning-basket.jpg|office-colleagues-pack.jpg||Linen-Bound Everyday Notebook|PKR 1,450|A5 · 160 pages · 100 gsm cream paper|office-colleagues-pack.jpg|slow-morning-basket.jpg||Cotton Note Card Folio|PKR 850|10 cards & envelopes · 320 gsm|wedding-keepsake-box.jpg|wrapping-table-atelier.jpg' | split: '||' -%}
+      {%- else -%}
+        {%- assign showcase_items = 'Office Colleagues Gift Pack|PKR 5,999|Thank you · Office|office-colleagues-pack.jpg|slow-morning-basket.jpg||Birthday Celebration Basket|PKR 7,499|Birthday|birthday-celebration-basket.jpg|celebration-toast-basket.jpg||Royal Oud Edit|PKR 14,999|Wedding · Special|royal-oud-edit.jpg|wedding-keepsake-box.jpg||Wedding Keepsake Box|PKR 9,499|Wedding|wedding-keepsake-box.jpg|royal-oud-edit.jpg||His Signature Gift Box|PKR 11,499|Birthday · For him|his-signature-box.jpg|royal-oud-edit.jpg||Family Snack Crate|PKR 4,499|Just because · Family|family-snack-crate.jpg|woven-willow-basket.jpg||New Baby Welcome Basket|PKR 7,800|New baby|new-baby-welcome-basket.jpg|afternoon-tea-tray.jpg||The Slow Morning Basket|PKR 6,450|Fresh Pages seasonal edit|slow-morning-basket.jpg|afternoon-tea-tray.jpg' | split: '||' -%}
+      {%- endif -%}
+      {%- for item in showcase_items limit: section.settings.products_to_show -%}
+        {%- assign cols = item | split: '|' -%}
+        <a class="card" href="{{ section.settings.link_url | default: '/collections/all' }}">
+          <div class="swapper">
+            <img class="card-primary" src="{{ cols[3] | asset_url }}" alt="{{ cols[0] | escape }}" loading="lazy" />
+            <img class="card-secondary" src="{{ cols[4] | asset_url }}" alt="{{ cols[0] | escape }}" loading="lazy" />
+          </div>
+          <div class="card-caption">
+            <span class="card-title">{{ cols[0] }}</span>
+            <span class="tabular card-price">{{ cols[1] }}</span>
+            <span class="muted">{{ cols[2] }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "This season"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Fresh Pages"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A new year, a clean page. Treat yourself, or someone you love, to fresh paper, a warm mug and a gentle start."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "default": "3",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "View all link label",
+      "default": "See all sets"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "View all link URL (optional — defaults to collection)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "journal": {
+      "type": "journal-wrapping",
+      "blocks": {
+        "p1": {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Birthday",
+            "title": "For someone who never slows down",
+            "tip": "Give them permission to pause for twenty quiet minutes.",
+            "example": "Happy birthday — pour something warm, open a clean page, and don’t answer a single message tonight."
+          }
+        },
+        "p2": {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Wedding & new home",
+            "title": "For a couple setting up house",
+            "tip": "Wish them comfort in ordinary weekday evenings.",
+            "example": "Wishing your new home warm mugs, easy mornings, and rooms full of laughter."
+          }
+        },
+        "p3": {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Thank you",
+            "title": "For a quiet kindness",
+            "tip": "Say the exact moment they helped you.",
+            "example": "Thank you for showing up when the week felt heavy. A small something so you know it didn’t go unnoticed."
+          }
+        },
+        "p4": {
+          "type": "prompt",
+          "settings": {
+            "occasion": "Just because",
+            "title": "For no occasion at all",
+            "tip": "The best gifts arrive on an ordinary Tuesday.",
+            "example": "Saw this and thought of you immediately. No occasion — just glad you’re here."
+          }
+        },
+        "s1": { "type": "season", "settings": { "when": "Late December – January", "theme": "New year, fresh pages, wedding season" } },
+        "s2": { "type": "season", "settings": { "when": "Early February", "theme": "Valentine’s & pre-Ramadan orders" } },
+        "s3": { "type": "season", "settings": { "when": "February – March", "theme": "Ramadan & Eid hampers" } },
+        "s4": { "type": "season", "settings": { "when": "April – May", "theme": "Thank-you gifts, Mother’s Day, Eid al-Adha" } },
+        "s5": { "type": "season", "settings": { "when": "August – September", "theme": "Back to study & desk refresh" } },
+        "s6": { "type": "season", "settings": { "when": "November – December", "theme": "Weddings & year-end office gifts" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "s1", "s2", "s3", "s4", "s5", "s6"],
+      "settings": {
+        "eyebrow": "Journal",
+        "heading": "From our wrapping table",
+        "intro": "Small notes on writing cards people actually keep, pairing paper and pens, and how we pack every ribbon by hand."
+      }
+    }
+  },
+  "order": ["journal"]
+}
